@@ -1,7 +1,7 @@
 {
   "id": "wfrp4e-fan-tools",
   "title": "WFRP4e Fan — Narzędzia",
-  "description": "Narzędzia MG do WFRP4e: pościgi, prośby o rzuty i muzyka ze wspólną osią czasu.",
+  "description": "Narzędzia MG do WFRP4e: pościgi, prośby o rzuty i muzyka ze wspólną osią czasu. Interaktywna skrzynka z łamigłówką.",
   "version": "0.4.3",
   "compatibility": {
     "minimum": "14",
@@ -29,11 +29,13 @@
     ]
   },
   "esmodules": [
-    "scripts/main.js"
+    "scripts/main.js",
+    "scripts/puzzle-box/foundry.js"
   ],
   "styles": [
     "styles/module.css",
-    "styles/audio.css"
+    "styles/audio.css",
+    "styles/puzzle-box.css"
   ],
   "packs": [
     {
