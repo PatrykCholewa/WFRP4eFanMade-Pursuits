@@ -1,10 +1,11 @@
 # WFRP4e Fan — Narzędzia
 
-Jeden moduł dla Foundry VTT 14 / WFRP4e, ID `wfrp4e-fan-tools`, wersja 0.4.3:
+Jeden moduł dla Foundry VTT 14 / WFRP4e, ID `wfrp4e-fan-tools`, wersja 0.4.4:
 
 - Plansza i tracker pościgu oraz prośby o testy, wraz z dotychczasowym kompendium makr.
 - Muzyka: ręczne przełączanie pełnych utworów przy zachowaniu wspólnego czasu, bez ich nakładania. A 13:12 → B 13:12; po 10 sekundach powrót do A 13:22.
 - Pauza, stop, przewijanie, wspólna pętla, lokalna głośność i synchronizacja graczy.
+- [Tajemnicza skrzynka](docs/puzzle-box/README.md): wspólna łamigłówka z sześcioma pierścieniami, odbiór otwartej skrzyni do ekwipunku i jednorazowy trigger wyjęcia urny.
 
 Muzyka korzysta bezpośrednio ze zwykłych playlist Foundry. W nagłówku playlisty MG klika małą ikonę łańcucha (Synchro), a następnie zwykłe ▶ obok utworu. Nie ma osobnego panelu ani kopii listy utworów. Gracz widzi aktualny utwór, czas i przycisk synchronizacji; MG ma też przewijanie i pauzę/stop.
 
@@ -42,8 +43,10 @@ Najkrótszy plik określa wspólną długość pętli. Moduł nie wyrównuje tem
 
 ## Budowanie i testy
 
-`npm test` — 24 testy automatyczne; najpierw `npm ci` (LinkeDOM służy tylko testom DOM, nie jest zależnością modułu w Foundry).
+`npm test` — 56 testów automatycznych; najpierw `npm ci` (LinkeDOM służy tylko testom DOM, nie jest zależnością modułu w Foundry).
 
-`python3 tools/package-module.py` — wspólna paczka `dist/wfrp4e-fan-tools-v0.4.3.zip` z pościgami, muzyką, planszą i kompendium. GitHub Actions również buduje ZIP jako artefakt.
+`npm run test:browser` — test skrzynki w prawdziwym Chrome/Edge: kliknięcia myszy w suwak, koło, romb, gniazdo, pierścienie i pieczęć oraz obracanie modelu. Wykrywa niewidoczne warstwy 3D zasłaniające mechanizmy, czego samo programowe `.click()` nie sprawdza. W razie potrzeby ustaw `PUZZLE_BROWSER_PATH` na plik wykonywalny przeglądarki. Test używa osobnego profilu i lokalnego podglądu; nie zmienia świata Foundry.
+
+`python3 tools/package-module.py` — wspólna paczka `dist/wfrp4e-fan-tools-v0.4.4.zip` z pościgami, muzyką, planszą, skrzynką i kompendium. GitHub Actions również buduje ZIP jako artefakt.
 
 Test integracyjny uruchamia główny skrypt modułu i obie funkcjonalności w symulowanych klientach MG/gracza. Osobne testy sprawdzają migrację, uprawnienia, zachowanie nowych danych i wspólną oś czasu. To nie jest test prawdziwego Foundry ani jakości dźwięku. Przed sesją wymagane jest sprawdzenie V14 z graczem; patrz [raport testów](docs/TEST_REPORT.md).

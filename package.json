@@ -3,9 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --experimental-vm-modules --test tests/*.test.js"
+    "test": "node --experimental-vm-modules --test tests/*.test.js",
+    "test:browser": "node tools/test-puzzle-browser.mjs"
   },
-  "version": "0.4.3",
+  "version": "0.4.4",
   "devDependencies": {
     "linkedom": "0.18.14"
   }
